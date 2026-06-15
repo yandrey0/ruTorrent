@@ -740,19 +740,12 @@ function correctContent()
 			});
 		}
 	}
-	if(theWebUI.systemInfo.rTorrent.iVersion>=0x806)
-	{
+
 		theRequestManager.aliases[""] = { name: "", prm: 0 };
 		$.extend(theRequestManager.aliases,
 		{
-			"d.set_peer_exchange" 		: { name: "d.peer_exchange.set", prm: 0 },
-			"d.set_connection_seed"		: { name: "d.connection_seed.set", prm: 0 }
-		});
-	}
-	if(theWebUI.systemInfo.rTorrent.iVersion>=0x904)
-	{
-		$.extend(theRequestManager.aliases,
-		{
+			"d.set_peer_exchange" 	: { name: "d.peer_exchange.set", prm: 0 },
+			"d.set_connection_seed"	: { name: "d.connection_seed.set", prm: 0 },
 			"create_link"		:	{ name: "d.create_link", prm: 0 },
 			"d.get_base_filename"	:	{ name: "d.base_filename", prm: 0 },
 			"d.get_base_path"	:	{ name: "d.base_path", prm: 0 },
@@ -882,7 +875,7 @@ function correctContent()
 			"get_max_file_size"	:	{ name: "system.file.max_size", prm: 0 },
 			"get_max_memory_usage"	:	{ name: "pieces.memory.max", prm: 0 },
 			"get_max_open_files"	:	{ name: "network.max_open_files", prm: 0 },
-			"get_max_open_http"	:	{ name: "network.http.max_open", prm: 0 },
+			"get_max_open_http" 	:	{ name: "network.http.max_total_connections",    prm: 0 },
 			"get_max_open_sockets"	:	{ name: "network.max_open_sockets", prm: 0 },
 			"get_max_peers"		:	{ name: "throttle.max_peers.normal", prm: 0 },
 			"get_max_peers_seed"	:	{ name: "throttle.max_peers.seed", prm: 0 },
@@ -966,7 +959,7 @@ function correctContent()
 			"set_max_file_size"	:	{ name: "system.file.max_size.set", prm: 1 },
 			"set_max_memory_usage"	:	{ name: "pieces.memory.max.set", prm: 1 },
 			"set_max_open_files"	:	{ name: "network.max_open_files.set", prm: 1 },
-			"set_max_open_http"	:	{ name: "network.http.max_open.set", prm: 1 },
+			"set_max_open_http" 	:	{ name: "network.http.max_total_connections.set",prm: 1 },
 			"set_max_peers"		:	{ name: "throttle.max_peers.normal.set", prm: 1 },
 			"set_max_peers_seed"	:	{ name: "throttle.max_peers.seed.set", prm: 1 },
 			"set_max_uploads"	:	{ name: "throttle.max_uploads.set", prm: 1 },
@@ -1040,13 +1033,8 @@ function correctContent()
 			"delete_tied"		:	{ name: "d.delete_tied", prm: 0 },
 			"dht_add_node"		:	{ name: "dht.add_node", prm: 1 },
 			"dht_statistics"	:	{ name: "dht.statistics", prm: 0 },
-			"load"			:	{ name: "load.normal", prm: 1 }
-		});
-	}
-	if(theWebUI.systemInfo.rTorrent.iVersion>=0x1002)
-	{
-		$.extend(theRequestManager.aliases,
-		{
+			"load"			:	{ name: "load.normal", prm: 1 },
+
 			"dht"                           : { name: "dht.mode.set", prm: 1 },
 			"throttle.max_uploads.div"      : { name: "throttle.max_uploads.div._val", prm: 1 },
 			"throttle.max_uploads.global"   : { name: "throttle.max_uploads.global._val", prm: 1 },
@@ -1054,15 +1042,16 @@ function correctContent()
 			"throttle.max_downloads.global" : { name: "throttle.max_downloads.global._val", prm: 1 },
 			"ratio.enable"                  : { name: "group.seeding.ratio.enable", prm: 1 },
 			"ratio.disable"                 : { name: "group.seeding.ratio.disable", prm: 1 },
-			"ratio.min"                     : { name: "group2.seeding.ratio.min", prm: 0 },
-			"ratio.max"                     : { name: "group2.seeding.ratio.max", prm: 0 },
-			"ratio.upload"                  : { name: "group2.seeding.ratio.upload", prm: 0 },
-			"ratio.min.set"                 : { name: "group2.seeding.ratio.min.set", prm: 1 },
-			"ratio.max.set"                 : { name: "group2.seeding.ratio.max.set", prm: 1 },
-			"ratio.upload.set"              : { name: "group2.seeding.ratio.upload.set", prm: 1 },
 			"connection_leech"              : { name: "protocol.connection.leech.set", prm: 1 },
 			"connection_seed"               : { name: "protocol.connection.seed.set", prm: 1 },
+
+			"ratio.min"         : { name: "group.seeding.ratio.min",               prm: 0 },
+			"ratio.max"         : { name: "group.seeding.ratio.max",               prm: 0 },
+			"ratio.upload"      : { name: "group.seeding.ratio.upload",            prm: 0 },
+			"ratio.min.set"     : { name: "group.seeding.ratio.min.set",           prm: 1 },
+			"ratio.max.set"     : { name: "group.seeding.ratio.max.set",           prm: 1 },
+			"ratio.upload.set"  : { name: "group.seeding.ratio.upload.set",        prm: 1 },
 		});
-	}
+
 	$("#rtorrentv").text(theWebUI.systemInfo.rTorrent.version);
 }

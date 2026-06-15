@@ -107,7 +107,7 @@ class rTorrent
 			
 			if($url = filter_var($torrent->publisher_url(), FILTER_VALIDATE_URL)){
 			} else if($url = filter_var($torrent->comment(), FILTER_VALIDATE_URL)){
-			} else $url = $torrent->announce_list()[0][0] ? $torrent->announce_list()[0][0] : $torrent->announce();
+			} else $url = isset($torrent->announce_list()[0][0]) ? $torrent->announce_list()[0][0] : $torrent->announce();
 			
 			if($tracker = parse_url($url, PHP_URL_HOST))
 			{
