@@ -67,7 +67,7 @@ var theRequestManager =
 	{
 		commands: 
 		[
-			"get_up_total", "get_down_total", "get_upload_rate", "get_download_rate", "network.http.current_open", "network.open_sockets", "dht_statistics"
+			"get_up_total", "get_down_total", "get_upload_rate", "get_download_rate", "network.http.current_open", "system.sockets.size", "dht_statistics"
 		],
 		handlers: []
 	},
