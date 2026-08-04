@@ -951,6 +951,12 @@ var theWebUI =
 	   		this.request("?action="+cmd+"&hash="+this.dID+prs, [this.updatePeers,this]);
 	},
 
+	blockIP: function(ip)
+	{
+		$.post("/php/blockip.php", { ip: ip });
+		theWebUI.setPeerState('kick');
+	},
+
    	createPeerMenu : function(e, id)
 	{
    		var ret = false;
@@ -987,6 +993,7 @@ var theWebUI =
 			}
 			if(selCount)
 			{
+				theContextMenu.add(['Блокировать IP', (selCount > 1) ? null : "theWebUI.blockIP('"+theWebUI.peers[id].ip+"')"]);
 				theContextMenu.add([theUILang.peerDetails, (selCount > 1) ? null : "theWebUI.getTable('prs').ondblclick({ id: '"+id+"'})"]);
 			}
 		}

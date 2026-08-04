@@ -96,7 +96,7 @@ if($dh)
 <style>
 body { background-color: window; color: windowtext; border: 0px; margin: 0px; padding: 0px; -moz-user-select:none; }
 td { padding-top: 1px; padding-bottom: 1px; padding-left: 0px; padding-right: 0px; cursor:default; font-size: 11px; font-family: Tahoma, Arial, Helvetica, sans-serif; }
-.rmenuobj { border-width: 0; }
+.rmenuobj { border-width: 0; margin:0; padding:0; width:100%; }
 .rmenuitem { color: windowtext; }
 .rmenuitemselected { color: highlighttext; background-color: highlight; }
 </style>
@@ -198,9 +198,9 @@ function menuDblClickAndExit(obj)
 
 </script>
 </head>
-<body onLoad='init()'>
+<body onLoad="init()">
 
-<table class='rmenuobj' cellpadding=0 cellspacing=0 width=100%>
+<table class="rmenuobj">
 <?php
 function ordutf8($s, $offset) 
 {
