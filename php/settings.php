@@ -529,7 +529,6 @@ $this->aliases = [
 					new rXMLRPCCommand("get_directory"),
 					new rXMLRPCCommand("get_session"),
 					new rXMLRPCCommand("system.library_version"),
-					new rXMLRPCCommand("set_xmlrpc_size_limit",67108863),
 					new rXMLRPCCommand("get_name"),
 					new rXMLRPCCommand("get_port_range"),
 					new rXMLRPCCommand("get_bind"),
@@ -540,11 +539,11 @@ $this->aliases = [
 					$this->directory = $req->val[0];
   		        	        $this->session = $req->val[1];
 					$this->libVersion = $req->val[2];
-					$this->server = $req->val[4];
-					$this->portRange = $req->val[5];
+					$this->server = $req->val[3];
+					$this->portRange = $req->val[4];
 					$this->port = intval($this->portRange);
-					$this->bind = $req->val[6];
-					$this->ip = $req->val[7];
+					$this->bind = $req->val[5];
+					$this->ip = $req->val[6];
 
 					if($this->iVersion>=0x809)
 					{
