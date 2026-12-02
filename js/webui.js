@@ -76,23 +76,24 @@ var theWebUI =
 			obj: new dxSTable(),
 			columns:
 			[
-				{ text: theUILang.Name,			width: "350px", id: "name",		type: TYPE_STRING },
-				{ text: theUILang.Type, 		width: "40px", 	id: "type",		type: TYPE_STRING, 	"align" : ALIGN_RIGHT},
-				{ text: theUILang.Enabled, 		width: "60px", 	id: "enabled",		type: TYPE_STRING, 	"align" : ALIGN_RIGHT},
+				{ text: theUILang.Name,			width: "300px", id: "name",		type: TYPE_STRING },
+				{ text: theUILang.Type, 		width: "30px", 	id: "type",		type: TYPE_STRING, 	"align" : ALIGN_RIGHT},
+				{ text: theUILang.Enabled, 		width: "30px", 	id: "enabled",		type: TYPE_STRING, 	"align" : ALIGN_RIGHT},
 				{ text: theUILang.Group, 		width: "60px", 	id: "group",		type: TYPE_NUMBER },
 				{ text: theUILang.Seeds, 		width: "50px", 	id: "seeds",		type: TYPE_NUMBER },
 				{ text: theUILang.Peers, 		width: "50px", 	id: "peers",		type: TYPE_NUMBER },
-				{ text: theUILang.scrapeDownloaded,	width: "80px", 	id: "downloaded",	type: TYPE_NUMBER },
+				{ text: theUILang.scrapeDownloaded,	width: "50px", 	id: "downloaded",	type: TYPE_NUMBER },
 				{ text: theUILang.scrapeUpdate + " S",	width: "90px", 	id: "last",		type: TYPE_NUMBER },
 				{ text: theUILang.scrapeUpdate,		width: "90px", 	id: "slast",		type: TYPE_NUMBER },
 				{ text: theUILang.trkInterval,		width: "80px", 	id: "interval",		type: TYPE_NUMBER },
 				{ text: theUILang.Peers + " (новые)",	width: "60px", 	id: "lpeers",		type: TYPE_PEERS, 	"align" : ALIGN_RIGHT},
 				{ text: "Последняя активность",		width: "110px",	id: "alast",		type: TYPE_NUMBER },
 				{ text: "Следующая активность",		width: "110px",	id: "anext",		type: TYPE_NUMBER },
-				{ text: "Неудачи",			width: "60px", 	id: "err",		type: TYPE_NUMBER },
-				{ text: "Удачи",			width: "60px", 	id: "ok",		type: TYPE_NUMBER },
+				{ text: "Неудачи",			width: "50px", 	id: "err",		type: TYPE_NUMBER },
+				{ text: "Удачи",			width: "50px", 	id: "ok",		type: TYPE_NUMBER },
 				{ text: "Событие",			width: "80px", 	id: "levent",		type: TYPE_NUMBER },
-				{ text: theUILang.trkPrivate, 		width: "60px", 	id: "private",		type: TYPE_STRING, 	"align" : ALIGN_RIGHT}
+				{ text: theUILang.trkPrivate, 		width: "30px", 	id: "private",		type: TYPE_STRING, 	"align" : ALIGN_RIGHT},
+				{ text: "Сообщение",			width: "300px", id: "message",		type: TYPE_STRING }
 			],
 
 			container:	"TrackerList",

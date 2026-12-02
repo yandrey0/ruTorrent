@@ -41,7 +41,7 @@ var theRequestManager =
 			"t.get_scrape_incomplete=", "t.get_scrape_downloaded=",
 			"t.get_normal_interval=", "t.get_scrape_time_last=",
 			"t.success_time_last=", "t.activity_time_last=", "t.activity_time_next=", "t.failed_counter=", "t.success_counter=", "t.latest_event=",
-			"t.latest_sum_peers=", "t.latest_new_peers="
+			"t.latest_sum_peers=", "t.latest_new_peers=", "t.error_message=", "t.warning_message="
 		],
 		handlers: []
 	},
@@ -1001,6 +1001,7 @@ rTorrentStub.prototype.gettrackersResponse = function(xml)
 		trk.ok = this.getValue(values,13);
 		trk.levent = this.getValue(values,14);
 		trk.lpeers = this.getValue(values,15) + " (" + this.getValue(values,16) + ")";
+		trk.message = this.getValue(values,17) + " " + this.getValue(values,18);
 
 		$.each( theRequestManager.trk.handlers, function(i,handler)
 		{
