@@ -29,7 +29,7 @@ var theRequestManager =
 			"d.get_left_bytes=", "d.get_priority=", "d.get_state_changed=", "d.get_skip_total=", "d.get_hashing=",
 			"d.get_chunks_hashed=", "d.get_base_path=", "d.get_creation_date=", "d.get_size_files=", "d.is_active=",
 			"d.get_message=", "d.get_custom2=", "d.get_free_diskspace=", "d.is_private=", "d.is_multi_file=", "d.get_custom5=",
-			"d.timestamp.finished=", "d.timestamp.started=", "d.custom=addtime", "d.get_custom4="
+			"d.timestamp.finished=", "d.timestamp.started=", "d.custom=addtime", "d.get_custom4=", "d.timestamp.last_active="
 		],
 		handlers: []
 	},
@@ -1209,6 +1209,7 @@ rTorrentStub.prototype.listResponse = function(xml)
 		torrent.finished = this.getValue(values,36);
 		torrent.started = this.getValue(values,37);
 		torrent.addtime = this.getValue(values,38);
+		torrent.last_active = this.getValue(values,40);
 		torrent.tracker = decodeURIComponent(this.getValue(values,39)).trim();
 		if(torrent.tracker == "") torrent.tracker = "unknown";
 

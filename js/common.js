@@ -406,6 +406,9 @@ var theConverter =
 	{
 		if((noRound==null) && (tm >= 2419200))
 			return "\u221e";
+
+		if((noRound===1) && (tm <= 40))
+			return "\u2191\u2193";
 //		var val = tm % (604800 * 52);
 /*		var val = tm;
 		var w = iv(val / 604800);
@@ -616,6 +619,9 @@ var theFormatter =
 					break;
 				case 18:
 					arr[i] = iv(arr[i]) ? theConverter.time( Date.now()/1000 - iv(arr[i]) - theWebUI.deltaTime/1000,true) : '';
+					break;
+				case 19:
+					arr[i] = iv(arr[i]) ? theConverter.time( Date.now()/1000 - iv(arr[i]) - theWebUI.deltaTime/1000,1) : '';
 					break;
 			}
 		}

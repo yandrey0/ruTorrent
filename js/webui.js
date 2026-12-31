@@ -32,6 +32,7 @@ var theWebUI =
 				{ text: 'Добавлен',			width: '110px', id: 'addtime',		type: TYPE_NUMBER},
 				{ text: 'Старт',			width: '110px', id: 'started',		type: TYPE_NUMBER},
 				{ text: 'Завершен',			width: '60px', id: 'finished',		type: TYPE_NUMBER},
+				{ text: 'Активность',			width: '60px', id: 'last_active',	type: TYPE_NUMBER},
 				{ text: theUILang.Save_path,		width: "200px", id: "save_path",	type: TYPE_STRING },
 				{ text: theUILang.Label, 		width: "120px",	id: "label",		type: TYPE_STRING },
 				{ text: theUILang.Tracker,		width: '110px', id: 'tracker',		type: TYPE_STRING}
